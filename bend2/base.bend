@@ -2490,12 +2490,28 @@ def String.split(s: String, +sep: Char) -> List<&2, String>:
 def String.lines(s: String) -> List<&2, String>:
   String.split(s, '\n')
 
-def String.repeat(+s: String, n: Nat) -> String:
-  match n:
+def String.repeat.odd(r: Nat, s: String, acc: String) -> String:
+  match r:
     case 0n:
+      acc
+    case 1n+_:
+      String.append(s, acc)
+
+def String.repeat.go(fuel: Nat, +n: Nat, +s: String) -> String:
+  match fuel n:
+    case 0n _:
       SNil{}
-    case 1n+p:
-      String.append(s, String.repeat(s, p))
+    case _ 0n:
+      SNil{}
+    case _ 1n:
+      s
+    case 1n+fp 2n+np:
+      +nn : Nat = 2n+np
+      String.repeat.odd(Nat.mod(nn, 2n), s,
+        String.repeat.go(fp, Nat.div(nn, 2n), String.append(s, s)))
+
+def String.repeat(+s: String, +n: Nat) -> String:
+  String.repeat.go(n, n, s)
 
 def String.to_upper(s: String) -> String:
   match s:
